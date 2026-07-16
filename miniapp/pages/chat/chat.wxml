@@ -1,0 +1,148 @@
+<!-- 对话页 · 柔光卡片风 -->
+<view class="chat-page">
+
+  <!-- 顶部装饰光斑 -->
+  <view class="bg-decoration">
+    <view class="bg-blob-1"></view>
+    <view class="bg-blob-2"></view>
+  </view>
+
+  <!-- 消息列表 -->
+  <scroll-view
+    class="msg-list"
+    scroll-y
+    scroll-into-view="{{scrollToView}}"
+    scroll-with-animation
+    enhanced
+    show-scrollbar="{{false}}"
+  >
+
+    <!-- 空状态：欢迎页 -->
+    <view wx:if="{{messages.length === 0 && !loading}}" class="welcome">
+      <!-- 品牌 Logo（渐变圆 + 文字） -->
+      <view class="welcome-logo">
+        <svg viewBox="0 0 96 96" width="192" height="192">
+          <defs>
+            <linearGradient id="logoGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#5FE5A8"/>
+              <stop offset="100%" stop-color="#06C755"/>
+            </linearGradient>
+            <linearGradient id="logoHighlight" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="rgba(255,255,255,0.5)"/>
+              <stop offset="100%" stop-color="rgba(255,255,255,0)"/>
+            </linearGradient>
+          </defs>
+          <circle cx="48" cy="48" r="48" fill="url(#logoGrad)"/>
+          <ellipse cx="36" cy="34" rx="18" ry="14" fill="url(#logoHighlight)"/>
+          <text x="48" y="63" font-family="-apple-system" font-size="38" font-weight="600" text-anchor="middle" fill="#FFFFFF" letter-spacing="0">易</text>
+        </svg>
+      </view>
+
+      <text class="welcome-title">小易 AI</text>
+      <text class="welcome-sub">你的智能对话伙伴</text>
+
+      <view class="welcome-section">
+        <text class="section-label">你可以试试</text>
+        <view class="suggest-list">
+          <view
+            class="suggest-card"
+            wx:for="{{suggestions}}"
+            wx:key="*this"
+            bindtap="tapSuggestion"
+            data-text="{{item}}"
+          >
+            <view class="suggest-icon">{{suggestIcons[index]}}</view>
+            <text class="suggest-text">{{item}}</text>
+            <text class="suggest-arrow">›</text>
+          </view>
+        </view>
+      </view>
+    </view>
+
+    <!-- 对话历史 -->
+    <view wx:if="{{messages.length > 0}}" class="msg-inner">
+      <view class="date-divider">
+        <text class="date-pill">{{dateText}}</text>
+      </view>
+
+      <block wx:for="{{messages}}" wx:key="id">
+        <!-- AI 消息 -->
+        <view wx:if="{{item.role === 'assistant'}}" class="msg-row msg-row-ai">
+          <view class="avatar avatar-ai">
+            <svg viewBox="0 0 64 64" width="64" height="64">
+              <defs>
+                <linearGradient id="aiG{{item.id}}" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#5FE5A8"/>
+                  <stop offset="100%" stop-color="#06C755"/>
+                </linearGradient>
+              </defs>
+              <circle cx="32" cy="32" r="32" fill="url(#aiG{{item.id}})"/>
+              <ellipse cx="24" cy="22" rx="10" ry="8" fill="rgba(255,255,255,0.35)"/>
+              <text x="32" y="42" font-family="-apple-system" font-size="26" font-weight="600" text-anchor="middle" fill="#FFFFFF">易</text>
+            </svg>
+          </view>
+          <view class="bubble bubble-ai">
+            <text wx:if="{{item.content}}" class="bubble-text" user-select>{{item.content}}</text>
+            <!-- 思考中（首 token 之前）-->
+            <view wx:if="{{!item.content && item.streaming}}" class="thinking">
+              <view class="thinking-dot"></view>
+              <view class="thinking-dot"></view>
+              <view class="thinking-dot"></view>
+            </view>
+            <!-- 流式光标 -->
+            <text wx:if="{{item.content && item.streaming}}" class="cursor"></text>
+          </view>
+        </view>
+
+        <!-- 用户消息 -->
+        <view wx:else class="msg-row msg-row-user">
+          <view class="bubble bubble-user">
+            <text class="bubble-text" user-select>{{item.content}}</text>
+          </view>
+          <view class="avatar avatar-user">
+            <text class="avatar-user-text">我</text>
+          </view>
+        </view>
+
+        <!-- 错误重试 -->
+        <view wx:if="{{item.error}}" class="msg-error" bindtap="retryMessage" data-id="{{item.id}}">
+          <text class="error-icon">⚠</text>
+          <text class="error-text">发送失败 · 点击重试</text>
+        </view>
+      </block>
+
+      <view id="msg-bottom" style="height: 24rpx;"></view>
+    </view>
+  </scroll-view>
+
+  <!-- 浮动输入区域 -->
+  <view class="input-area">
+    <view class="input-wrapper">
+      <textarea
+        class="msg-input"
+        value="{{inputText}}"
+        placeholder="发消息..."
+        placeholder-class="input-placeholder"
+        bindinput="onInput"
+        bindconfirm="sendMessage"
+        adjust-position="{{true}}"
+        auto-height
+        maxlength="2000"
+        cursor-spacing="20"
+        hold-keyboard="{{false}}"
+        show-confirm-bar="{{false}}"
+        disable-default-padding
+        confirm-type="send"
+      />
+      <view
+        class="send-btn {{inputText.length > 0 && !sending ? 'send-btn-active' : ''}}"
+        bindtap="sendMessage"
+        hover-class="none"
+      >
+        <text wx:if="{{sending}}" class="send-icon">···</text>
+        <text wx:else class="send-icon">↑</text>
+      </view>
+    </view>
+  </view>
+
+</view>

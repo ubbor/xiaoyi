@@ -1,0 +1,156 @@
+/* 历史对话页样式 */
+
+.history-page {
+  display: flex;
+  flex-direction: column;
+  height: 100vh;
+  background-color: var(--gray-50);
+}
+
+/* ===== 导航栏 ===== */
+.nav-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 88rpx;
+  padding: 0 24rpx;
+  padding-top: env(safe-area-inset-top);
+  background-color: var(--white);
+  position: relative;
+}
+
+.nav-bar::after {
+  content: '';
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 1rpx;
+  background-color: var(--gray-200);
+}
+
+.nav-back {
+  width: 88rpx;
+  height: 88rpx;
+  display: flex;
+  align-items: center;
+}
+
+.nav-icon {
+  font-size: 44rpx;
+  color: var(--gray-900);
+  font-weight: 300;
+}
+
+.nav-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--gray-900);
+}
+
+.nav-placeholder {
+  width: 88rpx;
+}
+
+/* ===== 空状态 ===== */
+.empty {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex: 1;
+  padding-bottom: 120rpx;
+}
+
+.empty-emoji {
+  font-size: 96rpx;
+  margin-bottom: 28rpx;
+}
+
+.empty-title {
+  font-size: var(--font-lg);
+  font-weight: 600;
+  color: var(--gray-900);
+  margin-bottom: 12rpx;
+}
+
+.empty-desc {
+  font-size: var(--font-sm);
+  color: var(--gray-500);
+}
+
+/* ===== 列表 ===== */
+.conv-list {
+  flex: 1;
+  overflow-y: auto;
+  padding: 16rpx 24rpx;
+}
+
+.conv-card {
+  display: flex;
+  align-items: center;
+  background: var(--white);
+  border-radius: var(--radius-lg);
+  padding: 28rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+  transition: all 0.15s ease;
+}
+
+.conv-card:active {
+  background: var(--gray-100);
+  transform: scale(0.99);
+}
+
+.conv-content {
+  flex: 1;
+  overflow: hidden;
+}
+
+.conv-title {
+  display: flex;
+  align-items: center;
+  gap: 12rpx;
+  margin-bottom: 10rpx;
+}
+
+.conv-emoji {
+  font-size: 32rpx;
+  flex-shrink: 0;
+}
+
+.conv-text {
+  font-size: var(--font-md);
+  font-weight: 500;
+  color: var(--gray-900);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.conv-meta {
+  display: flex;
+  gap: 16rpx;
+  padding-left: 44rpx;
+}
+
+.conv-time {
+  font-size: var(--font-xs);
+  color: var(--gray-500);
+}
+
+.conv-count {
+  font-size: var(--font-xs);
+  color: var(--gray-300);
+}
+
+.conv-arrow {
+  flex-shrink: 0;
+  margin-left: 16rpx;
+}
+
+.arrow-icon {
+  font-size: 40rpx;
+  color: var(--gray-300);
+  font-weight: 300;
+}

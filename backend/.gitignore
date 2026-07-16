@@ -1,0 +1,22 @@
+# Binaries
+xiaoyi-svr
+*.exe
+*.test
+*.out
+
+# Environment
+.env
+!.env.example
+
+# IDE
+.idea/
+.vscode/
+*.swp
+*.swo
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Go
+vendor/

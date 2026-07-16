@@ -1,0 +1,45 @@
+<!-- 历史对话列表 -->
+<view class="history-page">
+
+  <!-- 顶部导航 -->
+  <view class="nav-bar">
+    <view class="nav-back" bindtap="goBack">
+      <text class="nav-icon">←</text>
+    </view>
+    <view class="nav-title">对话历史</view>
+    <view class="nav-placeholder"></view>
+  </view>
+
+  <!-- 空状态 -->
+  <view wx:if="{{list.length === 0}}" class="empty">
+    <text class="empty-emoji">💬</text>
+    <text class="empty-title">还没有对话记录</text>
+    <text class="empty-desc">开始你的第一次对话吧</text>
+  </view>
+
+  <!-- 对话列表 -->
+  <scroll-view class="conv-list" scroll-y enhanced show-scrollbar="{{false}}">
+    <view
+      wx:for="{{list}}"
+      wx:key="id"
+      class="conv-card"
+      bindtap="openChat"
+      data-id="{{item.id}}"
+    >
+      <view class="conv-content">
+        <view class="conv-title">
+          <text class="conv-emoji">💬</text>
+          <text class="conv-text">{{item.title || '新对话'}}</text>
+        </view>
+        <view class="conv-meta">
+          <text class="conv-time">{{item.created_at}}</text>
+          <text class="conv-count">{{item.message_count}} 条消息</text>
+        </view>
+      </view>
+      <view class="conv-arrow">
+        <text class="arrow-icon">›</text>
+      </view>
+    </view>
+  </scroll-view>
+
+</view>
